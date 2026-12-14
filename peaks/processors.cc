@@ -2,6 +2,7 @@
 //
 // Author: Olivier Gillet (ol.gillet@gmail.com)
 // Modifications: Tim Churches (tim.churches@gmail.com)
+// Further modifications (2026): Zelikovich, for Dead Man's Catch (expanded)
 // Modifications may be determined by examining the differences between the last commit
 // by Olivier Gillet (pichenettes) and the HEAD commit at
 // https://github.com/timchurches/Mutated-Mutables/tree/master/peaks
@@ -73,6 +74,10 @@ Processors::callbacks_table_[PROCESSOR_FUNCTION_LAST] = {
   REGISTER_PROCESSOR(WsmLfo)
   REGISTER_PROCESSOR(WsmLfo)
   REGISTER_PROCESSOR(Plo)
+  REGISTER_PROCESSOR(RangeLfo)
+  REGISTER_PROCESSOR(RangeLfo)
+  REGISTER_PROCESSOR(RandomVoltage)
+  REGISTER_PROCESSOR(RandomDecayEnvelope)
 };
 
 void Processors::Init(uint8_t index) {

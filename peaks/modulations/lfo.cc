@@ -2,6 +2,7 @@
 //
 // Author: Olivier Gillet (ol.gillet@gmail.com)
 // Modifications: Tim Churches (tim.churches@gmail.com)
+// Further modifications (2026): Zelikovich, for Dead Man's Catch (expanded)
 // Modifications may be determined by examining the differences between the last commit
 // by Olivier Gillet (pichenettes) and the HEAD commit at
 // https://github.com/timchurches/Mutated-Mutables/tree/master/peaks
@@ -55,6 +56,7 @@ void Lfo::Init() {
   previous_parameter_ = 32767;
   sync_counter_ = kSyncCounterMaxTime;
   level_ = 32767;
+  multiplier_ = 1;
   pattern_predictor_.Init();
 }
 
@@ -98,7 +100,7 @@ void Lfo::Process(const GateFlags* gate_flags, int16_t* out, size_t size) {
           }
           if (period != period_) {
             period_ = period;
-            phase_increment_ = 0xffffffff / period_;
+            phase_increment_ = (0xffffffff / period_) * multiplier_;
           }
         }
         sync_counter_ = 0;
