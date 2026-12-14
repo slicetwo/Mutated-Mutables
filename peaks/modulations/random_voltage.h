@@ -4,8 +4,8 @@
 //
 // Random voltage in the spirit of Marbles' X section (no deja vu, no
 // quantizer). A trigger draws a new value.
-//   Knob 1 - Steps: stepped (fully CCW) to gliding; the glide follows the
-//            time between triggers.
+//   Knob 1 - Steps: smooth glides (fully CCW) to instant steps (fully CW),
+//            as on Marbles; the glide follows the time between triggers.
 //   Knob 2 - Spread: noon = no randomness (middle of the window).
 //            Noon -> CCW: Marbles-style spread (bell at ~10:00, even at ~9:00,
 //            extremes fully CCW). Noon -> CW: even spread, width growing.
@@ -36,7 +36,8 @@ class RandomVoltage {
       bias_ = parameter[1];
       range_ = 32768;
     } else {
-      steps_ = parameter[0];
+      // Like Marbles: fully CCW = smoothest glide, fully CW = instant steps.
+      steps_ = 65535 - parameter[0];
       spread_ = parameter[1];
       bias_ = parameter[2];
       range_ = parameter[3];
