@@ -46,6 +46,9 @@
 #include "peaks/modulations/mini_sequencer.h"
 #include "peaks/modulations/turing_machine.h"
 #include "peaks/modulations/multistage_envelope.h"
+#include "peaks/modulations/random_decay_envelope.h"
+#include "peaks/modulations/random_voltage.h"
+#include "peaks/modulations/range_lfo.h"
 #include "peaks/number_station/number_station.h"
 #include "peaks/pulse_processor/pulse_shaper.h"
 #include "peaks/pulse_processor/pulse_randomizer.h"
@@ -82,6 +85,10 @@ enum ProcessorFunction {
   PROCESSOR_FUNCTION_WSMLFO,
   PROCESSOR_FUNCTION_RWSMLFO,
   PROCESSOR_FUNCTION_PLO,
+  PROCESSOR_FUNCTION_RANGE_LFO,
+  PROCESSOR_FUNCTION_RANGE_TAP_LFO,
+  PROCESSOR_FUNCTION_RANDOM_VOLTAGE,
+  PROCESSOR_FUNCTION_RANDOM_DECAY_ENVELOPE,
   PROCESSOR_FUNCTION_LAST
 };
 
@@ -134,6 +141,7 @@ class Processors {
     fmlfo_.set_mod_type(function == PROCESSOR_FUNCTION_RFMLFO);
     wsmlfo_.set_mod_type(function == PROCESSOR_FUNCTION_RWSMLFO);
     plo_.set_sync(function == PROCESSOR_FUNCTION_PLO);
+    range_lfo_.set_clocked(function == PROCESSOR_FUNCTION_RANGE_TAP_LFO);
     callbacks_ = callbacks_table_[function];
     if (function != PROCESSOR_FUNCTION_TAP_LFO and
         function != PROCESSOR_FUNCTION_PLO) {
@@ -185,6 +193,9 @@ class Processors {
   DECLARE_PROCESSOR(FmLfo, fmlfo_);
   DECLARE_PROCESSOR(WsmLfo, wsmlfo_);
   DECLARE_PROCESSOR(Plo, plo_);
+  DECLARE_PROCESSOR(RangeLfo, range_lfo_);
+  DECLARE_PROCESSOR(RandomVoltage, random_voltage_);
+  DECLARE_PROCESSOR(RandomDecayEnvelope, random_decay_envelope_);
 
   DISALLOW_COPY_AND_ASSIGN(Processors);
 };

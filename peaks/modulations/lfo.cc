@@ -55,6 +55,7 @@ void Lfo::Init() {
   previous_parameter_ = 32767;
   sync_counter_ = kSyncCounterMaxTime;
   level_ = 32767;
+  multiplier_ = 1;
   pattern_predictor_.Init();
 }
 
@@ -98,7 +99,7 @@ void Lfo::Process(const GateFlags* gate_flags, int16_t* out, size_t size) {
           }
           if (period != period_) {
             period_ = period;
-            phase_increment_ = 0xffffffff / period_;
+            phase_increment_ = (0xffffffff / period_) * multiplier_;
           }
         }
         sync_counter_ = 0;

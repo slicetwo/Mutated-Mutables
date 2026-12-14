@@ -59,12 +59,15 @@ const ProcessorFunction Ui::function_table_[FUNCTION_LAST][2] = {
   { PROCESSOR_FUNCTION_LOOPING_ENVELOPE, PROCESSOR_FUNCTION_LOOPING_ENVELOPE },
   { PROCESSOR_FUNCTION_RANDOMISED_ENVELOPE, PROCESSOR_FUNCTION_RANDOMISED_ENVELOPE },
   { PROCESSOR_FUNCTION_BOUNCING_BALL, PROCESSOR_FUNCTION_BOUNCING_BALL },
+  { PROCESSOR_FUNCTION_RANDOM_DECAY_ENVELOPE, PROCESSOR_FUNCTION_RANDOM_DECAY_ENVELOPE },
 
   { PROCESSOR_FUNCTION_FMLFO, PROCESSOR_FUNCTION_FMLFO },
   { PROCESSOR_FUNCTION_RFMLFO, PROCESSOR_FUNCTION_RFMLFO },
   { PROCESSOR_FUNCTION_WSMLFO, PROCESSOR_FUNCTION_WSMLFO },
   { PROCESSOR_FUNCTION_RWSMLFO, PROCESSOR_FUNCTION_RWSMLFO },
   { PROCESSOR_FUNCTION_PLO, PROCESSOR_FUNCTION_PLO },
+  { PROCESSOR_FUNCTION_RANGE_LFO, PROCESSOR_FUNCTION_RANGE_LFO },
+  { PROCESSOR_FUNCTION_RANGE_TAP_LFO, PROCESSOR_FUNCTION_RANGE_TAP_LFO },
   
   { PROCESSOR_FUNCTION_MINI_SEQUENCER, PROCESSOR_FUNCTION_MINI_SEQUENCER },
   { PROCESSOR_FUNCTION_MOD_SEQUENCER, PROCESSOR_FUNCTION_MOD_SEQUENCER },
@@ -72,6 +75,7 @@ const ProcessorFunction Ui::function_table_[FUNCTION_LAST][2] = {
   { PROCESSOR_FUNCTION_PULSE_RANDOMIZER, PROCESSOR_FUNCTION_PULSE_RANDOMIZER },
   { PROCESSOR_FUNCTION_TURING_MACHINE, PROCESSOR_FUNCTION_TURING_MACHINE },
   { PROCESSOR_FUNCTION_BYTEBEATS, PROCESSOR_FUNCTION_BYTEBEATS },
+  { PROCESSOR_FUNCTION_RANDOM_VOLTAGE, PROCESSOR_FUNCTION_RANDOM_VOLTAGE },
 
   { PROCESSOR_FUNCTION_FM_DRUM, PROCESSOR_FUNCTION_FM_DRUM },
   { PROCESSOR_FUNCTION_RANDOMISED_BASS_DRUM, PROCESSOR_FUNCTION_RANDOMISED_SNARE_DRUM },
@@ -186,6 +190,7 @@ inline void Ui::RefreshLeds() {
         case FUNCTION_LOOPING_ENVELOPE:
         case FUNCTION_RANDOMISED_ENVELOPE:
         case FUNCTION_BOUNCING_BALL:
+        case FUNCTION_RANDOM_DECAY_ENVELOPE:
           leds_.set_pattern(1); // top LED-> x 0 X X
           break;
         // extended  LFO functions
@@ -194,6 +199,8 @@ inline void Ui::RefreshLeds() {
         case FUNCTION_WSMLFO:
         case FUNCTION_RWSMLFO:
         case FUNCTION_PLO:
+        case FUNCTION_RANGE_LFO:
+        case FUNCTION_RANGE_TAP_LFO:
           leds_.set_pattern(2); // top LED-> 0 x 0 X
           break;
         // extended TAP functions
@@ -203,6 +210,7 @@ inline void Ui::RefreshLeds() {
         case FUNCTION_PULSE_RANDOMIZER:
         case FUNCTION_TURING_MACHINE:
         case FUNCTION_BYTEBEATS:
+        case FUNCTION_RANDOM_VOLTAGE:
           leds_.set_pattern(4); // top LED-> X X x X
           break;
         // extended DRUM functions
@@ -235,6 +243,9 @@ inline void Ui::RefreshLeds() {
       case FUNCTION_BOUNCING_BALL:
         leds_.set_pattern(13); // top LED-> x 0 X X
         break;
+      case FUNCTION_RANDOM_DECAY_ENVELOPE:
+        leds_.set_pattern(11); // top LED-> x X 0 X
+        break;
       // extended  LFO functions
       case FUNCTION_FMLFO:
         leds_.set_pattern(6); // top LED-> 0 x X 0
@@ -250,6 +261,12 @@ inline void Ui::RefreshLeds() {
         break;
       case FUNCTION_PLO:
         leds_.set_pattern(14); // top LED-> 0 x X X
+        break;
+      case FUNCTION_RANGE_LFO:
+        leds_.set_pattern(3); // top LED-> X x 0 0
+        break;
+      case FUNCTION_RANGE_TAP_LFO:
+        leds_.set_pattern(15); // top LED-> X x X X
         break;
       // extended TAP functions
       case FUNCTION_MINI_SEQUENCER:
@@ -269,6 +286,9 @@ inline void Ui::RefreshLeds() {
         break;
       case FUNCTION_BYTEBEATS:
         leds_.set_pattern(15); // top LED-> X X x X
+        break;
+      case FUNCTION_RANDOM_VOLTAGE:
+        leds_.set_pattern(7); // top LED-> X X x 0
         break;
       // extended DRUM functions
       case FUNCTION_HIGH_HAT:

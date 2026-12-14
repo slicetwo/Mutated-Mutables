@@ -123,6 +123,14 @@ class Lfo {
     reset_phase_ = static_cast<int32_t>(reset_phase) << 16;
   }
 
+  // Clock multiplication for synced (tapped/clocked) operation. 1 = stock.
+  inline void set_multiplier(uint8_t multiplier) {
+    if (multiplier != multiplier_ && multiplier_) {
+      phase_increment_ = phase_increment_ / multiplier_ * multiplier;
+    }
+    multiplier_ = multiplier;
+  }
+
   inline void set_sync(bool sync) {
     if (!sync_ && sync) {
       pattern_predictor_.Init();
@@ -146,6 +154,7 @@ class Lfo {
   int16_t parameter_;
   int32_t reset_phase_;
   int32_t level_;
+  uint8_t multiplier_;
 
   bool sync_;
   uint32_t sync_counter_;

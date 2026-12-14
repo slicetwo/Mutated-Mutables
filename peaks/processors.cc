@@ -73,6 +73,10 @@ Processors::callbacks_table_[PROCESSOR_FUNCTION_LAST] = {
   REGISTER_PROCESSOR(WsmLfo)
   REGISTER_PROCESSOR(WsmLfo)
   REGISTER_PROCESSOR(Plo)
+  REGISTER_PROCESSOR(RangeLfo)
+  REGISTER_PROCESSOR(RangeLfo)
+  REGISTER_PROCESSOR(RandomVoltage)
+  REGISTER_PROCESSOR(RandomDecayEnvelope)
 };
 
 void Processors::Init(uint8_t index) {

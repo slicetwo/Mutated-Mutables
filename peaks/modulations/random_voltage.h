@@ -1,0 +1,68 @@
+// Copyright 2026. MIT License, as the rest of Peaks / Dead Man's Catch.
+//
+// -----------------------------------------------------------------------------
+//
+// Random voltage in the spirit of Marbles' X section (no deja vu, no
+// quantizer). A trigger draws a new value.
+//   Knob 1 - Steps: stepped (fully CCW) to gliding; the glide follows the
+//            time between triggers.
+//   Knob 2 - Spread: noon = no randomness (middle of the window).
+//            Noon -> CCW: Marbles-style spread (bell at ~10:00, even at ~9:00,
+//            extremes fully CCW). Noon -> CW: even spread, width growing.
+//   Knob 3 - Bias: tilts the odds towards low or high values.
+//   Knob 4 - Range: shared range window (-8..0 V / +-5 V / 0..+8 V).
+
+#ifndef PEAKS_MODULATIONS_RANDOM_VOLTAGE_H_
+#define PEAKS_MODULATIONS_RANDOM_VOLTAGE_H_
+
+#include "stmlib/stmlib.h"
+
+#include "peaks/gate_processor.h"
+
+namespace peaks {
+
+class RandomVoltage {
+ public:
+  RandomVoltage() { }
+  ~RandomVoltage() { }
+
+  void Init();
+  void Process(const GateFlags* gate_flags, int16_t* out, size_t size);
+
+  void Configure(uint16_t* parameter, ControlMode control_mode) {
+    if (control_mode == CONTROL_MODE_HALF) {
+      steps_ = 0;
+      spread_ = parameter[0];
+      bias_ = parameter[1];
+      range_ = 32768;
+    } else {
+      steps_ = parameter[0];
+      spread_ = parameter[1];
+      bias_ = parameter[2];
+      range_ = parameter[3];
+    }
+  }
+
+ private:
+  uint16_t Draw();  // New position in the range window, 0 .. 65535.
+
+  uint16_t steps_;
+  uint16_t spread_;
+  uint16_t bias_;
+  uint16_t range_;
+
+  int32_t start_;   // Positions in the window, 0 .. 65535.
+  int32_t target_;
+  int32_t value_;
+  uint32_t glide_phase_;
+  uint32_t glide_increment_;
+
+  uint32_t counter_;   // Samples since the last trigger.
+  uint32_t interval_;  // Samples between the last two triggers.
+
+  DISALLOW_COPY_AND_ASSIGN(RandomVoltage);
+};
+
+}  // namespace peaks
+
+#endif  // PEAKS_MODULATIONS_RANDOM_VOLTAGE_H_
